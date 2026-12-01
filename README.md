@@ -31,5 +31,5 @@ For MSIX: open `Pigpen.sln` in Visual Studio, set `Pigpen.Package` as the startu
 
 ## Notes
 
-- The oink is synthesised in code (`SoundService.SynthesiseOink`). To use a real recording instead, add `Assets/oink.wav` (CC0 or original, under 0.5 s) to the project as content copied to the output.
+- The oink (`src/Pigpen/Assets/oink.wav`) is a 0.23 s clip trimmed from a freesound_community pig recording (Pixabay) and pitched up about 5 semitones. It is embedded in the exe.
 - Clean-up rules live in `Services/TextCleanup.cs`, and each rule has a test.
