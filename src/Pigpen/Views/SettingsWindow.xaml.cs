@@ -28,6 +28,9 @@ public partial class SettingsWindow : Window
         HotkeyPicker.HotkeyChosen += OnHotkeyChosen;
         HotkeyPicker.NeedsModifier += (_, _) => HotkeyStatus.Text = L.Get("Settings_HotkeyNeedsModifier");
 
+        var version = typeof(SettingsWindow).Assembly.GetName().Version ?? new Version(1, 0, 0);
+        VersionText.Text = L.Format("Settings_Version", version.ToString(3));
+
         LoadValues();
         Loaded += async (_, _) => await RefreshStartupAsync();
     }

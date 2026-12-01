@@ -230,6 +230,12 @@
   <data name="Settings_StartupDisabledByUser" xml:space="preserve">
     <value>Turned off in Task Manager under Startup apps. Turn it back on there.</value>
   </data>
+  <data name="Settings_MadeBy" xml:space="preserve">
+    <value>Made by 10xT</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Pigpen {0}</value>
+  </data>
   <data name="Settings_StartupDisabledByPolicy" xml:space="preserve">
     <value>Turned off by your organisation.</value>
   </data>

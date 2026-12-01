@@ -75,6 +75,17 @@
                                Visibility="Collapsed" />
                 </StackPanel>
             </Border>
+
+            <!-- Developer credit -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                <Image Source="{DynamicResource Theme.DeveloperLogo}" Width="32" Height="32"
+                       RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center"
+                       AutomationProperties.Name="10xT" />
+                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{l:Loc Settings_MadeBy}" Style="{StaticResource Pigpen.Body}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource Pigpen.Secondary}" FontSize="12" />
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
     </ScrollViewer>
 </Window>
