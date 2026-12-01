@@ -105,7 +105,11 @@ To regenerate them (after UI changes), build Debug and run `Pigpen.exe --store-s
 
 ## Store logos
 
-`art/Pigpen-1024.png` is the 1:1 app tile and box art. The other logos come from the package (`src/Pigpen.Package/Images`).
+In `art/store-logos/`, rendered from `art/Pigpen.svg`. All are optional; without them the Store uses the package icons.
+
+- **2:3 Poster art:** `poster-art-1440x2160.png`
+- **1:1 Box art:** `box-art-2160x2160.png`
+- **1:1 App tile icon:** `app-tile-icon-300x300.png`
 
 ## Age rating questionnaire
 
