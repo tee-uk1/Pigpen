@@ -78,7 +78,9 @@ Productivity (subcategory: none)
 
 ## Privacy policy URL
 
-Required because the app captures screen content. The policy text is in `docs/privacy.md`, but the repository is private, so it must be hosted at a public URL first.
+https://gist.github.com/tee-uk1/684d1ac674f8771a31916009fed31e77
+
+A public gist of `docs/privacy.md`. If the policy changes, update the gist too.
 
 ## Copyright and trademark info
 
