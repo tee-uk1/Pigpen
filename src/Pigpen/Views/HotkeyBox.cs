@@ -21,6 +21,9 @@ public sealed class HotkeyBox : TextBox
 
     public HotkeyBox()
     {
+        // Implicit styles match the exact type, so a TextBox subclass would otherwise miss the
+        // Fluent TextBox style and render as a plain white box (very visible in dark mode).
+        SetResourceReference(StyleProperty, typeof(TextBox));
         IsReadOnly = true;
         IsReadOnlyCaretVisible = false;
         IsUndoEnabled = false;

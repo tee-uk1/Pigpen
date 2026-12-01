@@ -124,6 +124,11 @@ public partial class SettingsWindow : Window
 
     private async Task RefreshStartupAsync() => ShowStartupState(await StartupService.GetStateAsync());
 
+#if DEBUG
+    /// <summary>Debug builds only: show the startup option as it looks in the installed app.</summary>
+    internal void ShowStartupOffForScreenshot() => ShowStartupState(StartupState.Off);
+#endif
+
     private void ShowStartupState(StartupState state)
     {
         StartupCheck.IsChecked = state == StartupState.On;

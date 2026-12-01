@@ -93,13 +93,15 @@ A public gist of `docs/privacy.md`. If the policy changes, update the gist too.
 ## Screenshots
 [1366×768 or larger, PNG. Up to 10. Captions up to 200 characters.]
 
-1. The overlay mid-drag over a paragraph in a PDF or image. Caption: "Drag a box over any text you can see."
-2. The "Copied 42 words" pill next to the pasted text in Word or Notepad. Caption: "Tidied up and on your clipboard, ready to paste."
-3. The History window with a few entries, in light mode. Caption: "Optional, encrypted history. Click any grab to copy it again."
-4. Settings in dark mode. Caption: "Your hotkey, your theme, your privacy choices."
-5. Welcome screen 1 with the Try it sample. Caption: "Try it in seconds, no account needed."
+Ready-made in `art/store-screenshots/` (2560×1440 PNG). Upload them in this order and paste each caption:
 
-Use sample text you've written yourself in screenshots, not real documents or other people's content.
+1. `1-drag-a-box.png`: "Drag a box over any text you can see."
+2. `2-copied.png`: "Tidied up and on your clipboard, ready to paste."
+3. `3-history.png`: "Optional, encrypted history. Click any grab to copy it again."
+4. `4-settings-dark.png`: "Your hotkey, your theme, your privacy choices."
+5. `5-welcome.png`: "Try it in seconds, no account needed."
+
+To regenerate them (after UI changes), build Debug and run `Pigpen.exe --store-screenshots <folder>`. It takes over the primary monitor for about 15 seconds, uses made-up sample text and a throwaway data folder, and exits. The code is in `src/Pigpen/Debugging/StoreScreenshots.cs` and is left out of Release builds.
 
 ## Store logos
 

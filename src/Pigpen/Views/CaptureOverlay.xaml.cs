@@ -37,6 +37,21 @@ public partial class CaptureOverlay : Window
         MouseRightButtonUp += (_, _) => Finished?.Invoke(null);
     }
 
+#if DEBUG
+    /// <summary>Debug builds only: an overlay with a selection already drawn (in DIPs), for Store screenshots.</summary>
+    internal static CaptureOverlay ForScreenshot(ScreenSnapshot snapshot, Int32Rect monitor, Rect selection)
+    {
+        var overlay = new CaptureOverlay(snapshot, monitor, showHint: false);
+        overlay.Loaded += (_, _) =>
+        {
+            overlay._selection = selection;
+            overlay.Selection.Visibility = Visibility.Visible;
+            overlay.UpdateSelectionVisuals();
+        };
+        return overlay;
+    }
+#endif
+
     /// <summary>
     /// Shows an overlay on every monitor and waits for the user to drag a rectangle.
     /// Returns the selection in physical desktop pixels, or null if cancelled.

@@ -21,9 +21,39 @@ public partial class Toast : Window
         Message.Text = message;
         _hold = hold;
         SourceInitialized += (_, _) => MakeClickThrough();
-        Loaded += (_, _) => PositionNearCursor();
-        ContentRendered += (_, _) => Animate();
+        Loaded += (_, _) =>
+        {
+#if DEBUG
+            if (_fixedAt is { } p)
+            {
+                Native.SetWindowPos(new WindowInteropHelper(this).Handle, Native.HWND_TOPMOST, p.X, p.Y, 0, 0,
+                    Native.SWP_NOSIZE | Native.SWP_NOACTIVATE);
+                return;
+            }
+#endif
+            PositionNearCursor();
+        };
+        ContentRendered += (_, _) =>
+        {
+#if DEBUG
+            if (_fixedAt is not null) return;
+#endif
+            Animate();
+        };
     }
+
+#if DEBUG
+    private Native.POINT? _fixedAt;
+
+    /// <summary>Debug builds only: a fully visible pill at a fixed physical position, for Store screenshots.</summary>
+    internal static Toast ShowForScreenshot(string message, int x, int y)
+    {
+        var toast = new Toast(message, TimeSpan.Zero) { _fixedAt = new Native.POINT { X = x, Y = y } };
+        toast.Opacity = 1;
+        toast.Show();
+        return toast;
+    }
+#endif
 
     /// <summary>Shows a pill; replaces any pill that's still visible.</summary>
     public static void ShowMessage(string message, double holdSeconds = 1.5)

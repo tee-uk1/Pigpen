@@ -16,7 +16,7 @@
 
         <!-- Screen 1: what it does, with a try-it demo -->
         <StackPanel x:Name="Page1">
-            <Image Source="/Pigpen;component/Assets/Pigpen.ico" Width="48" Height="48" HorizontalAlignment="Left"
+            <Image Source="/Pigpen;component/Assets/Pigpen-256.png" Width="48" Height="48" HorizontalAlignment="Left"
                    Margin="0,0,0,12" RenderOptions.BitmapScalingMode="HighQuality" />
             <TextBlock Text="{l:Loc Welcome_Title1}" Style="{StaticResource Pigpen.Title}" />
             <TextBlock Text="{l:Loc Welcome_Body1}" Style="{StaticResource Pigpen.Body}" />

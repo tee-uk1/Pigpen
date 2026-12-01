@@ -37,6 +37,17 @@ public sealed class HistoryStore
         SaveAndNotify();
     }
 
+#if DEBUG
+    /// <summary>Debug builds only: sample entries with chosen times, for Store screenshots.</summary>
+    internal void AddForScreenshot(string text, DateTimeOffset createdUtc)
+    {
+        EnsureLoaded();
+        _entries.Add(new HistoryEntry(Guid.NewGuid(), text, createdUtc));
+        _entries.Sort((a, b) => b.CreatedUtc.CompareTo(a.CreatedUtc));
+        SaveAndNotify();
+    }
+#endif
+
     public void Delete(Guid id)
     {
         EnsureLoaded();

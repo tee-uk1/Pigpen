@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <Resource Include="Assets\Pigpen.ico" />
+    <Resource Include="Assets\Pigpen-256.png" />
     <Resource Include="Assets\10xT-logo-*.png" />
     <Resource Include="Assets\oink.wav" />
     <EmbeddedResource Update="Resources\Strings.resx" LogicalName="Pigpen.Resources.Strings.resources" />

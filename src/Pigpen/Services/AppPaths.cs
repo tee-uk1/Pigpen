@@ -9,9 +9,21 @@ namespace Pigpen.Services;
 /// </summary>
 public static class AppPaths
 {
+#if DEBUG
+    /// <summary>Debug builds only: lets the screenshot generator use a throwaway folder.</summary>
+    internal static string? OverrideFolder { get; set; }
+#endif
+
     private static readonly Lazy<string> _dataFolder = new(() =>
     {
         string folder;
+#if DEBUG
+        if (OverrideFolder is not null)
+        {
+            Directory.CreateDirectory(OverrideFolder);
+            return OverrideFolder;
+        }
+#endif
         if (Native.IsPackaged())
         {
             folder = Windows.Storage.ApplicationData.Current.LocalFolder.Path;

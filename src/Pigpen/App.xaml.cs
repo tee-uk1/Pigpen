@@ -38,6 +38,33 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+#if DEBUG
+        // Debug builds only: "Pigpen.exe --store-screenshots <folder>" renders the Store screenshots and exits.
+        int shots = Array.IndexOf(e.Args, "--store-screenshots");
+        if (shots >= 0)
+        {
+            var outDir = shots + 1 < e.Args.Length ? e.Args[shots + 1] : System.IO.Path.GetFullPath("store-screenshots");
+            System.IO.Directory.CreateDirectory(outDir);
+            var dataDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PigpenScreenshots-" + Guid.NewGuid().ToString("N"));
+            AppPaths.OverrideFolder = dataDir;
+            base.OnStartup(e);
+            Settings.Load();
+            LoadResources();
+            Grabber = new GrabController(Settings, History, Ocr, Sound);
+            Hotkeys = new HotkeyService();
+            Dispatcher.InvokeAsync(async () =>
+            {
+                try { await Debugging.StoreScreenshots.RunAsync(this, outDir); }
+                catch (Exception ex) { System.IO.File.WriteAllText(System.IO.Path.Combine(outDir, "error.txt"), ex.ToString()); }
+                finally
+                {
+                    try { System.IO.Directory.Delete(dataDir, recursive: true); } catch (Exception) { }
+                    Shutdown();
+                }
+            });
+            return;
+        }
+#endif
         _singleInstance = new Mutex(initiallyOwned: true, MutexName, out bool isFirstInstance);
         if (!isFirstInstance)
         {
