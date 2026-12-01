@@ -1,5 +1,7 @@
 # Microsoft Store listing: Pigpen v1.0
 
+**Status:** v1.0.0 submitted 1 December 2026, awaiting certification.
+
 Paste-ready text for Partner Center (English, United States/United Kingdom). Limits noted in brackets.
 
 Wording rules from the brief:
@@ -86,6 +88,10 @@ A public gist of `docs/privacy.md`. If the policy changes, update the gist too.
 
 © 2026 10xT
 
+## Developed by
+
+10xT (the "Published by" line comes from the Partner Center account: 10xTrav)
+
 ## Additional license terms
 
 (Leave blank to use the standard Microsoft Store terms.)
@@ -114,3 +120,9 @@ In `art/store-logos/`, rendered from `art/Pigpen.svg`. All are optional; without
 ## Age rating questionnaire
 
 No user-generated content shared with others, no communication features, no purchases, no location, no data collection. This should come out as 3+ / Everyone.
+
+## Restricted capabilities (Submission options)
+
+Partner Center asks why the package declares `runFullTrust`. Text used for v1.0:
+
+> Pigpen is a WPF desktop app (.NET) packaged as MSIX. runFullTrust is required for all packaged desktop (Win32) apps. It lets Pigpen run as a normal desktop process so it can show its tray icon, register the user's chosen global hotkey, capture the screen when the user drags a box, and copy the recognised text to the clipboard. Pigpen makes no network connections and collects no data.
