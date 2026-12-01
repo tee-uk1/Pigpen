@@ -20,8 +20,9 @@ public static class ClipboardService
             data.SetData("CanUploadToCloudClipboard", new MemoryStream(BitConverter.GetBytes(0)));
         }
 
-        // Another app can hold the clipboard open for a moment; retry briefly.
-        for (int attempt = 0; attempt < 10; attempt++)
+        // WPF already retries internally while another app holds the clipboard open,
+        // so one extra attempt is enough; more would just freeze the UI thread.
+        for (int attempt = 0; attempt < 2; attempt++)
         {
             try
             {
@@ -30,7 +31,6 @@ public static class ClipboardService
             }
             catch (ExternalException) // includes COMException (CLIPBRD_E_CANT_OPEN)
             {
-                Thread.Sleep(30);
             }
         }
         return false;

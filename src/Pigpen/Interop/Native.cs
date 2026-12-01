@@ -136,6 +136,13 @@ internal static partial class Native
     [LibraryImport("user32.dll")]
     public static partial uint GetDpiForWindow(IntPtr hwnd);
 
+    public const uint ASFW_ANY = unchecked((uint)-1);
+
+    /// <summary>Lets another process (here: the already-running Pigpen) take the foreground.</summary>
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static partial bool AllowSetForegroundWindow(uint dwProcessId);
+
     // ---- Packaging ----
     public const int APPMODEL_ERROR_NO_PACKAGE = 15700;
 

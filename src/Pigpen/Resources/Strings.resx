@@ -47,6 +47,9 @@
   <data name="Tray_Tooltip" xml:space="preserve">
     <value>Pigpen: copy text from screen ({0})</value>
   </data>
+  <data name="Tray_TooltipNoHotkey" xml:space="preserve">
+    <value>Pigpen: no hotkey set. Click to grab, or pick a hotkey in Settings.</value>
+  </data>
   <data name="Tray_Grab" xml:space="preserve">
     <value>Grab text</value>
   </data>
@@ -174,7 +177,7 @@
     <value>{0} is already used by another app. Try a different one.</value>
   </data>
   <data name="Settings_HotkeyNeedsModifier" xml:space="preserve">
-    <value>Include Ctrl, Alt, Shift or Win in the combination.</value>
+    <value>Include Ctrl, Alt or Win in the combination (Shift on its own only works with F1 to F24).</value>
   </data>
   <data name="Settings_HotkeySaved" xml:space="preserve">
     <value>Saved. Press {0} to grab text.</value>

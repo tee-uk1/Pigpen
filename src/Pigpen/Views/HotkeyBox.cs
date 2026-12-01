@@ -16,7 +16,7 @@ public sealed class HotkeyBox : TextBox
     /// <summary>A complete combination was pressed. The owner validates and accepts or rejects it.</summary>
     public event EventHandler<Hotkey>? HotkeyChosen;
 
-    /// <summary>A key was pressed without any modifier.</summary>
+    /// <summary>A key was pressed without Ctrl, Alt or Win (see <see cref="Hotkey.IsValid"/>).</summary>
     public event EventHandler? NeedsModifier;
 
     public HotkeyBox()
@@ -87,13 +87,15 @@ public sealed class HotkeyBox : TextBox
             return;
         }
 
-        if (modifiers == ModifierKeys.None)
+        var candidate = new Hotkey(modifiers, key);
+        if (!candidate.IsValid)
         {
+            // No modifier, or Shift on its own with a typing key: keep listening.
             NeedsModifier?.Invoke(this, EventArgs.Empty);
             return;
         }
 
-        HotkeyChosen?.Invoke(this, new Hotkey(modifiers, key));
+        HotkeyChosen?.Invoke(this, candidate);
         MoveFocusAway();
     }
 

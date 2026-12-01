@@ -78,20 +78,33 @@ public partial class App : Application
         Dispatcher.InvokeAsync(() => _ = Ocr.IsAvailable, DispatcherPriority.ApplicationIdle);
 
         // Launching Pigpen only starts it in the tray; a grab needs the hotkey, the tray icon or a second launch.
-        if (!hotkeyOk)
+        // First run: the welcome comes first, and a taken hotkey is dealt with once it closes.
+        if (!Settings.Current.WelcomeShown)
         {
-            var taken = Settings.Current.ParsedHotkey;
-            Toast.ShowMessage(L.Format("Pill_HotkeyTaken", taken), 3);
-            ShowSettings(focusHotkey: true, message: L.Format("Settings_HotkeyTaken", taken));
+            var welcome = new WelcomeWindow(Settings);
+            if (!hotkeyOk) welcome.Closed += (_, _) => PromptForNewHotkey();
+            welcome.Show();
         }
-        else if (!Settings.Current.WelcomeShown)
+        else if (!hotkeyOk)
         {
-            new WelcomeWindow(Settings).Show();
+            PromptForNewHotkey();
         }
+    }
+
+    /// <summary>The saved hotkey is owned by another app: say so, then open the picker.</summary>
+    private void PromptForNewHotkey()
+    {
+        var taken = Settings.Current.ParsedHotkey;
+        Toast.ShowMessage(L.Format("Pill_HotkeyTaken", taken), 3);
+        ShowSettings(focusHotkey: true, message: L.Format("Settings_HotkeyTaken", taken));
     }
 
     private static void SignalRunningInstance()
     {
+        // This launch (e.g. a taskbar click) holds the foreground rights; hand them to the running
+        // copy so its overlay can take keyboard focus and Esc works.
+        Interop.Native.AllowSetForegroundWindow(Interop.Native.ASFW_ANY);
+
         // The first copy may still be starting up; give it a moment to create the signal.
         for (int attempt = 0; attempt < 20; attempt++)
         {
@@ -169,7 +182,10 @@ public partial class App : Application
         var s = Settings.Current;
         _pauseItem.IsEnabled = s.HistoryEnabled;
         _pauseItem.IsChecked = s.HistoryEnabled && s.HistoryPaused;
-        _tray.ToolTipText = L.Format("Tray_Tooltip", Hotkeys.Current?.ToString() ?? s.ParsedHotkey.ToString());
+        // Only advertise a hotkey that is actually registered.
+        _tray.ToolTipText = Hotkeys.Current is { } hotkey
+            ? L.Format("Tray_Tooltip", hotkey)
+            : L.Get("Tray_TooltipNoHotkey");
     }
 
     public void ShowSettings(bool focusHotkey = false, string? message = null)

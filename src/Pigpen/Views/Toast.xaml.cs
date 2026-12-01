@@ -34,6 +34,15 @@ public partial class Toast : Window
         _current.Show();
     }
 
+    /// <summary>Closes the visible pill, if any. Returns true if one was on screen.</summary>
+    public static bool HideCurrent()
+    {
+        if (_current is null) return false;
+        _current.Close();
+        _current = null;
+        return true;
+    }
+
     private void MakeClickThrough()
     {
         var hwnd = new WindowInteropHelper(this).Handle;

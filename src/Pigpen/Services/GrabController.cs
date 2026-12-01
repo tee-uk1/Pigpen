@@ -13,6 +13,7 @@ public sealed class GrabController(SettingsStore settings, HistoryStore history,
     private const int MinSelectionSize = 6;
 
     private bool _busy;
+    private bool _askingAboutHistory;
 
     /// <summary>Starts a grab. Ignored if one is already in progress.</summary>
     /// <param name="askAboutHistory">Ask the history question after the first successful grab if it hasn't been answered.</param>
@@ -28,6 +29,10 @@ public sealed class GrabController(SettingsStore settings, HistoryStore history,
                 ShowOcrMissing();
                 return;
             }
+
+            // Never freeze the previous "Copied" pill into this grab: it sits right where the next drag starts.
+            if (Toast.HideCurrent())
+                delayMs = Math.Max(delayMs, 60); // give the compositor a frame or two to remove it
 
             if (delayMs > 0)
                 await Task.Delay(delayMs);
@@ -66,7 +71,7 @@ public sealed class GrabController(SettingsStore settings, HistoryStore history,
             int words = TextCleanup.CountWords(text);
             Toast.ShowMessage(words == 1 ? L.Get("Pill_CopiedOneWord") : L.Format("Pill_CopiedWords", words));
 
-            if (askAboutHistory && !settings.Current.HistoryAsked)
+            if (askAboutHistory && !settings.Current.HistoryAsked && !_askingAboutHistory)
                 AskAboutHistory(text);
         }
         catch (Exception ex)
@@ -80,12 +85,15 @@ public sealed class GrabController(SettingsStore settings, HistoryStore history,
         }
     }
 
-    private void AskAboutHistory(string firstGrab)
+    /// <summary>Asks the one-time history question. The flag stops repeat grabs from stacking a second prompt.</summary>
+    private async void AskAboutHistory(string firstGrab)
     {
-        // Let the "Copied" pill be seen first.
-        Application.Current.Dispatcher.BeginInvoke(async () =>
+        _askingAboutHistory = true;
+        try
         {
-            await Task.Delay(1200);
+            await Task.Delay(1200); // let the "Copied" pill be seen first
+            if (settings.Current.HistoryAsked) return; // answered in Settings meanwhile
+
             bool keep = PromptWindow.Ask(L.Get("HistoryPrompt_Title"), L.Get("HistoryPrompt_Body"),
                 L.Get("HistoryPrompt_Yes"), L.Get("HistoryPrompt_No"));
             settings.Update(s =>
@@ -95,7 +103,11 @@ public sealed class GrabController(SettingsStore settings, HistoryStore history,
             });
             if (keep)
                 history.Add(firstGrab, settings.Current.HistoryRetentionDays);
-        });
+        }
+        finally
+        {
+            _askingAboutHistory = false;
+        }
     }
 
     private static void ShowOcrMissing()

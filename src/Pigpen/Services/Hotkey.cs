@@ -9,7 +9,14 @@ public sealed record Hotkey(ModifierKeys Modifiers, Key Key)
     /// <summary>Default is Win+Shift+Q. Never default to Ctrl+Alt: it acts as AltGr on European keyboards.</summary>
     public static Hotkey Default { get; } = new(ModifierKeys.Windows | ModifierKeys.Shift, Key.Q);
 
-    public bool IsValid => Key != Key.None && Modifiers != ModifierKeys.None && !IsModifierKey(Key);
+    /// <summary>
+    /// Needs Ctrl, Alt or Win. Shift alone would steal ordinary typing (Shift+S = capital S),
+    /// so it's only allowed with function keys, which don't produce text.
+    /// </summary>
+    public bool IsValid =>
+        Key != Key.None && !IsModifierKey(Key) &&
+        ((Modifiers & (ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Windows)) != 0
+         || (Modifiers == ModifierKeys.Shift && Key is >= Key.F1 and <= Key.F24));
 
     public uint NativeModifiers
     {
