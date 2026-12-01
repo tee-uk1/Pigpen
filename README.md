@@ -15,6 +15,7 @@ src/Pigpen.Package/    MSIX packaging project (Package.appxmanifest, Images/)
 tests/Pigpen.Tests/    xUnit tests for TextCleanup and OcrLayout
 docs/privacy.md        privacy policy text for the Store listing
 art/                   icon source art and the 1024px Store image
+art/10xT/              10xT developer (publisher) logos, not for the app icon
 ```
 
 ## Build and run
