@@ -43,21 +43,6 @@ public static class StartupService
         }
     }
 
-    /// <summary>True if this process was launched by the startup task (so it should start quietly, not grab).</summary>
-    public static bool WasLaunchedAtStartup()
-    {
-        if (!AppPaths.IsPackaged) return false;
-        try
-        {
-            var args = AppInstance.GetActivatedEventArgs();
-            return args?.Kind == Windows.ApplicationModel.Activation.ActivationKind.StartupTask;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
-    }
-
     private static StartupState Map(StartupTaskState state) => state switch
     {
         StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy => StartupState.On,

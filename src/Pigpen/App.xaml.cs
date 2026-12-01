@@ -77,9 +77,7 @@ public partial class App : Application
         // Warm up the OCR engine so the first grab is fast.
         Dispatcher.InvokeAsync(() => _ = Ocr.IsAvailable, DispatcherPriority.ApplicationIdle);
 
-        bool quietStart = StartupService.WasLaunchedAtStartup()
-            || e.Args.Contains("--background", StringComparer.OrdinalIgnoreCase);
-
+        // Launching Pigpen only starts it in the tray; a grab needs the hotkey, the tray icon or a second launch.
         if (!hotkeyOk)
         {
             var taken = Settings.Current.ParsedHotkey;
@@ -89,11 +87,6 @@ public partial class App : Application
         else if (!Settings.Current.WelcomeShown)
         {
             new WelcomeWindow(Settings).Show();
-        }
-        else if (!quietStart)
-        {
-            // Launched from the taskbar or Start: go straight into grab mode.
-            Dispatcher.InvokeAsync(() => _ = Grabber.StartAsync(delayMs: 150), DispatcherPriority.ApplicationIdle);
         }
     }
 
