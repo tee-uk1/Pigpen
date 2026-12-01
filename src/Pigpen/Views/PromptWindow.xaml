@@ -1,0 +1,26 @@
+<Window x:Class="Pigpen.Views.PromptWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource Pigpen.Window}"
+        Title="Pigpen"
+        Width="460"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        ShowInTaskbar="True">
+    <!-- A small, friendly question or notice (missing OCR language, history opt-in, confirmations). -->
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Name="Heading" Style="{StaticResource Pigpen.Title}" FontSize="20" />
+        <TextBlock x:Name="Body" Grid.Row="1" Style="{StaticResource Pigpen.Body}" Margin="0,4,0,24" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="Secondary" Style="{StaticResource Pigpen.Button}" Margin="0,0,8,0" IsCancel="True" Click="OnSecondary" />
+            <Button x:Name="Primary" Style="{StaticResource Pigpen.PrimaryButton}" IsDefault="True" Click="OnPrimary" />
+        </StackPanel>
+    </Grid>
+</Window>

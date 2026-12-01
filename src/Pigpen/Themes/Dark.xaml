@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Semantic brushes for dark mode: sty brown background, straw text, pink accents. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Pigpen;component/Themes/Brand.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <SolidColorBrush x:Key="Theme.Background" Color="{StaticResource Color.StyBrown}" />
+    <SolidColorBrush x:Key="Theme.Surface" Color="{StaticResource Color.StyBrownRaised}" />
+    <SolidColorBrush x:Key="Theme.Text" Color="{StaticResource Color.Straw}" />
+    <SolidColorBrush x:Key="Theme.TextSecondary" Color="{StaticResource Color.Hay}" Opacity="0.75" />
+    <SolidColorBrush x:Key="Theme.Border" Color="{StaticResource Color.Hay}" Opacity="0.25" />
+    <SolidColorBrush x:Key="Theme.Accent" Color="{StaticResource Color.SnoutPink}" />
+    <SolidColorBrush x:Key="Theme.Highlight" Color="{StaticResource Color.DeepPink}" />
+    <SolidColorBrush x:Key="Theme.PillBackground" Color="{StaticResource Color.StyBrown}" />
+    <SolidColorBrush x:Key="Theme.PillText" Color="{StaticResource Color.Straw}" />
+    <SolidColorBrush x:Key="Theme.PillBorder" Color="{StaticResource Color.DeepPink}" />
+</ResourceDictionary>

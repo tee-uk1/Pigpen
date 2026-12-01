@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- The "pigsty" palette. Every colour in the app is defined here, once. -->
+    <Color x:Key="Color.Straw">#F7F1E8</Color>
+    <Color x:Key="Color.SnoutPink">#F2B8C3</Color>
+    <Color x:Key="Color.DeepPink">#D9667F</Color>
+    <Color x:Key="Color.Mud">#8A6248</Color>
+    <Color x:Key="Color.StyBrown">#3B2A20</Color>
+    <Color x:Key="Color.Hay">#F1E2C6</Color>
+    <Color x:Key="Color.PigPink">#F49CB0</Color>
+
+    <!-- Tints used for surfaces and control states. -->
+    <Color x:Key="Color.StyBrownRaised">#4A3629</Color>
+    <Color x:Key="Color.StyBrownSunken">#2F2119</Color>
+    <Color x:Key="Color.StrawSunken">#EFE6D8</Color>
+    <Color x:Key="Color.DeepPinkDark">#B84D66</Color>
+    <Color x:Key="Color.DeepPinkDarker">#9A3A52</Color>
+    <Color x:Key="Color.PinkLight">#E58A9E</Color>
+    <Color x:Key="Color.PinkLightest">#F8D3DA</Color>
+
+    <!-- Overlay dim: sty brown at 55%. -->
+    <Color x:Key="Color.OverlayDim">#8C3B2A20</Color>
+
+    <SolidColorBrush x:Key="Brush.Straw" Color="{StaticResource Color.Straw}" />
+    <SolidColorBrush x:Key="Brush.SnoutPink" Color="{StaticResource Color.SnoutPink}" />
+    <SolidColorBrush x:Key="Brush.DeepPink" Color="{StaticResource Color.DeepPink}" />
+    <SolidColorBrush x:Key="Brush.Mud" Color="{StaticResource Color.Mud}" />
+    <SolidColorBrush x:Key="Brush.StyBrown" Color="{StaticResource Color.StyBrown}" />
+    <SolidColorBrush x:Key="Brush.Hay" Color="{StaticResource Color.Hay}" />
+    <SolidColorBrush x:Key="Brush.PigPink" Color="{StaticResource Color.PigPink}" />
+    <SolidColorBrush x:Key="Brush.OverlayDim" Color="{StaticResource Color.OverlayDim}" />
+
+
+</ResourceDictionary>

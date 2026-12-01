@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve">
+    <value>Pigpen</value>
+  </data>
+  <data name="Tray_Tooltip" xml:space="preserve">
+    <value>Pigpen: copy text from screen ({0})</value>
+  </data>
+  <data name="Tray_Grab" xml:space="preserve">
+    <value>Grab text</value>
+  </data>
+  <data name="Tray_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Tray_PauseHistory" xml:space="preserve">
+    <value>Pause history</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Tray_Quit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
+  <data name="Pill_CopiedWords" xml:space="preserve">
+    <value>Copied {0} words</value>
+  </data>
+  <data name="Pill_CopiedOneWord" xml:space="preserve">
+    <value>Copied 1 word</value>
+  </data>
+  <data name="Pill_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Pill_NoText" xml:space="preserve">
+    <value>No text found there</value>
+  </data>
+  <data name="Pill_TooSmall" xml:space="preserve">
+    <value>Drag a box around some text</value>
+  </data>
+  <data name="Pill_HotkeyTaken" xml:space="preserve">
+    <value>{0} is taken by another app. Pick a new hotkey.</value>
+  </data>
+  <data name="Pill_CopyFailed" xml:space="preserve">
+    <value>Couldn't reach the clipboard. Try again.</value>
+  </data>
+  <data name="Pill_Error" xml:space="preserve">
+    <value>Something went wrong. Try again.</value>
+  </data>
+  <data name="Overlay_Hint" xml:space="preserve">
+    <value>Drag over the text you want. Esc to cancel.</value>
+  </data>
+  <data name="Ocr_Missing_Title" xml:space="preserve">
+    <value>Pigpen needs English text recognition</value>
+  </data>
+  <data name="Ocr_Missing_Body" xml:space="preserve">
+    <value>Windows doesn't have English text recognition installed. Open Settings > Time &amp; language > Language &amp; region, choose the three dots next to English, select Language options, and install Optical character recognition. Then try again.</value>
+  </data>
+  <data name="Ocr_Missing_Open" xml:space="preserve">
+    <value>Open language settings</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Pigpen history</value>
+  </data>
+  <data name="History_Search" xml:space="preserve">
+    <value>Search history</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Nothing here yet. Your grabs will show up here.</value>
+  </data>
+  <data name="History_NoMatches" xml:space="preserve">
+    <value>No grabs match your search.</value>
+  </data>
+  <data name="History_Off" xml:space="preserve">
+    <value>History is off, so new grabs aren't saved. You can turn it on in Settings.</value>
+  </data>
+  <data name="History_Paused" xml:space="preserve">
+    <value>History is paused. New grabs aren't saved until you resume it from the tray menu.</value>
+  </data>
+  <data name="History_Hint" xml:space="preserve">
+    <value>Click an item to copy it again.</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>Clear all</value>
+  </data>
+  <data name="History_ClearConfirmTitle" xml:space="preserve">
+    <value>Clear history</value>
+  </data>
+  <data name="History_ClearConfirm" xml:space="preserve">
+    <value>Delete all saved grabs? This can't be undone.</value>
+  </data>
+  <data name="History_OpenSettings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Pigpen settings</value>
+  </data>
+  <data name="Settings_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Use Windows setting</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings_Grabbing" xml:space="preserve">
+    <value>Grabbing</value>
+  </data>
+  <data name="Settings_Hotkey" xml:space="preserve">
+    <value>Hotkey</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Click the box and press a new combination. Backspace resets it to Win+Shift+Q.</value>
+  </data>
+  <data name="Settings_HotkeyPrompt" xml:space="preserve">
+    <value>Press a key combination…</value>
+  </data>
+  <data name="Settings_HotkeyTaken" xml:space="preserve">
+    <value>{0} is already used by another app. Try a different one.</value>
+  </data>
+  <data name="Settings_HotkeyNeedsModifier" xml:space="preserve">
+    <value>Include Ctrl, Alt, Shift or Win in the combination.</value>
+  </data>
+  <data name="Settings_HotkeySaved" xml:space="preserve">
+    <value>Saved. Press {0} to grab text.</value>
+  </data>
+  <data name="Settings_Sound" xml:space="preserve">
+    <value>Oink when I grab text</value>
+  </data>
+  <data name="Settings_SoundPreview" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Settings_History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Settings_HistoryEnabled" xml:space="preserve">
+    <value>Keep a history of my grabs</value>
+  </data>
+  <data name="Settings_HistoryRetention" xml:space="preserve">
+    <value>Delete grabs after</value>
+  </data>
+  <data name="Retention_1" xml:space="preserve">
+    <value>1 day</value>
+  </data>
+  <data name="Retention_7" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="Retention_30" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="Retention_0" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="Settings_ClearHistory" xml:space="preserve">
+    <value>Clear history now</value>
+  </data>
+  <data name="Settings_Privacy" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="Settings_ClipboardHistory" xml:space="preserve">
+    <value>Let grabs appear in Windows clipboard history (Win+V) and sync to other devices</value>
+  </data>
+  <data name="Settings_PrivacyNote" xml:space="preserve">
+    <value>Pigpen processes everything on this PC. It makes no network connections and collects, stores and sends nothing. History is encrypted and only kept if you turn it on.</value>
+  </data>
+  <data name="Settings_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_Startup" xml:space="preserve">
+    <value>Start Pigpen with Windows</value>
+  </data>
+  <data name="Settings_StartupUnavailable" xml:space="preserve">
+    <value>Available when Pigpen is installed from the Microsoft Store.</value>
+  </data>
+  <data name="Settings_StartupDisabledByUser" xml:space="preserve">
+    <value>Turned off in Task Manager under Startup apps. Turn it back on there.</value>
+  </data>
+  <data name="Settings_StartupDisabledByPolicy" xml:space="preserve">
+    <value>Turned off by your organisation.</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welcome to Pigpen</value>
+  </data>
+  <data name="Welcome_Title1" xml:space="preserve">
+    <value>Copy text from anything you can see</value>
+  </data>
+  <data name="Welcome_Body1" xml:space="preserve">
+    <value>Drag a box over text in a picture, a scan, a locked PDF or an app that won't let you copy. Pigpen puts the text on your clipboard, tidied up and ready to paste.</value>
+  </data>
+  <data name="Welcome_TryHint" xml:space="preserve">
+    <value>Try it now: select Try it, then drag over the sample below.</value>
+  </data>
+  <data name="Welcome_TryIt" xml:space="preserve">
+    <value>Try it</value>
+  </data>
+  <data name="Welcome_SampleTitle" xml:space="preserve">
+    <value>Sample</value>
+  </data>
+  <data name="Welcome_Sample" xml:space="preserve">
+    <value>Pigpen works on pictures of text, so you can't select this with your mouse. Grab it, then paste it anywhere.</value>
+  </data>
+  <data name="Welcome_Title2" xml:space="preserve">
+    <value>Keep Pigpen one click away</value>
+  </data>
+  <data name="Welcome_Pin" xml:space="preserve">
+    <value>Right-click Pigpen on the taskbar below and select Pin to taskbar. From then on, one click on the pig starts a grab.</value>
+  </data>
+  <data name="Welcome_HotkeyIntro" xml:space="preserve">
+    <value>Or use the keyboard shortcut:</value>
+  </data>
+  <data name="Welcome_HotkeyChange" xml:space="preserve">
+    <value>You can change it in Settings.</value>
+  </data>
+  <data name="Welcome_Oink" xml:space="preserve">
+    <value>Want an oink when you grab?</value>
+  </data>
+  <data name="Welcome_OinkToggle" xml:space="preserve">
+    <value>Yes, oink</value>
+  </data>
+  <data name="Welcome_OinkPreview" xml:space="preserve">
+    <value>Hear it</value>
+  </data>
+  <data name="Welcome_Title3" xml:space="preserve">
+    <value>Keep a history of your grabs?</value>
+  </data>
+  <data name="Welcome_Body3" xml:space="preserve">
+    <value>Pigpen can remember what you grab so you can copy it again later. History stays on this PC, is encrypted, and is deleted after 7 days unless you change that in Settings.</value>
+  </data>
+  <data name="Welcome_HistoryToggle" xml:space="preserve">
+    <value>Keep a history of my grabs</value>
+  </data>
+  <data name="Welcome_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Welcome_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Welcome_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Welcome_Done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="HistoryPrompt_Title" xml:space="preserve">
+    <value>Keep a history of your grabs?</value>
+  </data>
+  <data name="HistoryPrompt_Body" xml:space="preserve">
+    <value>Pigpen can remember what you grab so you can copy it again later. It stays on this PC, encrypted, and is deleted after 7 days.</value>
+  </data>
+  <data name="HistoryPrompt_Yes" xml:space="preserve">
+    <value>Keep history</value>
+  </data>
+  <data name="HistoryPrompt_No" xml:space="preserve">
+    <value>No thanks</value>
+  </data>
+</root>

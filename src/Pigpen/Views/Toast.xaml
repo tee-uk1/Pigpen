@@ -1,0 +1,42 @@
+<Window x:Class="Pigpen.Views.Toast"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pigpen"
+        ThemeMode="None"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        Topmost="True"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        Left="-10000" Top="-10000"
+        Opacity="0"
+        UseLayoutRounding="True">
+    <!-- The "Copied 42 words" pill. Click-through and never takes focus (see code-behind). -->
+    <Border Margin="12"
+            Padding="12,7,16,7"
+            CornerRadius="18"
+            Background="{DynamicResource Theme.PillBackground}"
+            BorderBrush="{DynamicResource Theme.PillBorder}"
+            BorderThickness="1.5">
+        <Border.Effect>
+            <DropShadowEffect Color="{StaticResource Color.StyBrown}" Opacity="0.25" BlurRadius="12" ShadowDepth="2" />
+        </Border.Effect>
+        <StackPanel Orientation="Horizontal">
+            <Image Source="/Pigpen;component/Assets/Pigpen.ico" Width="18" Height="18" Margin="0,0,8,0"
+                   RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+            <TextBlock x:Name="Message"
+                       Foreground="{DynamicResource Theme.PillText}"
+                       FontFamily="Segoe UI Variable Text, Segoe UI"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       MaxWidth="420"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+        </StackPanel>
+    </Border>
+</Window>

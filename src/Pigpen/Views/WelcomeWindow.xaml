@@ -1,0 +1,86 @@
+<Window x:Class="Pigpen.Views.WelcomeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Pigpen.Services"
+        Style="{StaticResource Pigpen.Window}"
+        Title="{l:Loc Welcome_Title}"
+        Width="600" Height="520"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True">
+    <Grid Margin="32,28,32,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Screen 1: what it does, with a try-it demo -->
+        <StackPanel x:Name="Page1">
+            <Image Source="/Pigpen;component/Assets/Pigpen.ico" Width="48" Height="48" HorizontalAlignment="Left"
+                   Margin="0,0,0,12" RenderOptions.BitmapScalingMode="HighQuality" />
+            <TextBlock Text="{l:Loc Welcome_Title1}" Style="{StaticResource Pigpen.Title}" />
+            <TextBlock Text="{l:Loc Welcome_Body1}" Style="{StaticResource Pigpen.Body}" />
+            <TextBlock Text="{l:Loc Welcome_TryHint}" Style="{StaticResource Pigpen.Secondary}" Margin="0,16,0,8" />
+            <Border Style="{StaticResource Pigpen.Card}" BorderBrush="{DynamicResource Theme.Highlight}" BorderThickness="2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{l:Loc Welcome_Sample}" Style="{StaticResource Pigpen.Body}" FontSize="15"
+                               FontFamily="Georgia" VerticalAlignment="Center" Margin="0,0,16,0" />
+                    <Button Grid.Column="1" Content="{l:Loc Welcome_TryIt}" Style="{StaticResource Pigpen.PrimaryButton}"
+                            VerticalAlignment="Center" Click="OnTryIt" />
+                </Grid>
+            </Border>
+        </StackPanel>
+
+        <!-- Screen 2: pin to taskbar, the hotkey, and the oink -->
+        <StackPanel x:Name="Page2" Visibility="Collapsed">
+            <TextBlock Text="{l:Loc Welcome_Title2}" Style="{StaticResource Pigpen.Title}" />
+            <TextBlock Text="{l:Loc Welcome_Pin}" Style="{StaticResource Pigpen.Body}" />
+
+            <TextBlock Text="{l:Loc Welcome_HotkeyIntro}" Style="{StaticResource Pigpen.Body}" Margin="0,20,0,8" />
+            <Border Style="{StaticResource Pigpen.Card}" HorizontalAlignment="Left" Padding="14,8">
+                <TextBlock x:Name="HotkeyText" FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="18"
+                           FontWeight="SemiBold" Foreground="{DynamicResource Theme.Text}" />
+            </Border>
+            <TextBlock Text="{l:Loc Welcome_HotkeyChange}" Style="{StaticResource Pigpen.Secondary}" Margin="0,6,0,0" />
+
+            <TextBlock Text="{l:Loc Welcome_Oink}" Style="{StaticResource Pigpen.Heading}" Margin="0,24,0,8" />
+            <StackPanel Orientation="Horizontal">
+                <CheckBox x:Name="OinkCheck" Content="{l:Loc Welcome_OinkToggle}" VerticalAlignment="Center"
+                          Click="OnOinkChanged" />
+                <Button Content="{l:Loc Welcome_OinkPreview}" Style="{StaticResource Pigpen.Button}" Margin="16,0,0,0"
+                        Click="OnPreviewOink" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Screen 3: history opt-in -->
+        <StackPanel x:Name="Page3" Visibility="Collapsed">
+            <TextBlock Text="{l:Loc Welcome_Title3}" Style="{StaticResource Pigpen.Title}" />
+            <TextBlock Text="{l:Loc Welcome_Body3}" Style="{StaticResource Pigpen.Body}" />
+            <CheckBox x:Name="HistoryCheck" Content="{l:Loc Welcome_HistoryToggle}" Margin="0,20,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button x:Name="SkipButton" Content="{l:Loc Welcome_Skip}" Style="{StaticResource Pigpen.Button}" Click="OnSkip" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Ellipse x:Name="Dot1" Width="8" Height="8" Margin="4" />
+                <Ellipse x:Name="Dot2" Width="8" Height="8" Margin="4" />
+                <Ellipse x:Name="Dot3" Width="8" Height="8" Margin="4" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button x:Name="BackButton" Content="{l:Loc Welcome_Back}" Style="{StaticResource Pigpen.Button}"
+                        Margin="0,0,8,0" Click="OnBack" />
+                <Button x:Name="NextButton" Content="{l:Loc Welcome_Next}" Style="{StaticResource Pigpen.PrimaryButton}"
+                        IsDefault="True" Click="OnNext" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
