@@ -13,3 +13,7 @@ BundleArtifacts/
 *.msixupload
 *.pfx
 TestResults/
+
+# Visual Studio leftovers
+UpgradeLog*.htm
+*.assets.cache
