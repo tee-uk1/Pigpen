@@ -5,7 +5,7 @@ Copy text from anything you can see. A small Windows tray app: press `Win+Shift+
 ## Layout
 
 ```
-src/Pigpen/            WPF app (.NET 10, net10.0-windows10.0.19041.0)
+src/Pigpen/            WPF app (.NET 10, net10.0-windows10.0.19041.0 APIs, runs on Windows 11+)
   App.xaml(.cs)        tray, single instance (named mutex + "grab now" signal), startup flow
   Services/            hotkey, capture, OCR, clean-up, clipboard, settings, history, sound, theme
   Views/               capture overlay, toast pill, history, settings, welcome, prompt

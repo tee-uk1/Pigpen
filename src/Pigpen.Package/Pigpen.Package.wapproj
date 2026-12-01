@@ -30,7 +30,7 @@
   <PropertyGroup>
     <ProjectGuid>8f2c1a44-6b7e-4d3a-a1f0-2c9e5b7d6e02</ProjectGuid>
     <TargetPlatformVersion>10.0.26100.0</TargetPlatformVersion>
-    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
     <DefaultLanguage>en-US</DefaultLanguage>
     <EntryPointProjectUniqueName>..\Pigpen\Pigpen.csproj</EntryPointProjectUniqueName>
     <!-- The Store signs the package, so local Store builds don't need a certificate. -->

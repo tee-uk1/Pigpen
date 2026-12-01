@@ -41,6 +41,7 @@ SMALL AND SIMPLE
 A tiny download that lives quietly in your system tray. Light and dark themes follow your Windows setting. And if you like, an optional little oink lets you know each grab worked.
 
 Good to know:
+- Pigpen needs Windows 11.
 - Pigpen reads English text. It uses the Windows English text recognition pack, which most English versions of Windows already have. If it's missing, Pigpen shows you how to add it.
 - Some apps hide their content from screenshots (it shows up black). Pigpen can't read text from those.
 

@@ -246,7 +246,7 @@
     <value>Copy text from anything you can see</value>
   </data>
   <data name="Welcome_Body1" xml:space="preserve">
-    <value>Drag a box over text in a picture, a scan, a locked PDF or an app that won't let you copy. Pigpen puts the text on your clipboard, tidied up and ready to paste.</value>
+    <value>Drag a box over text in a picture, a scan, a PDF, a video or an app. Pigpen puts the text on your clipboard, tidied up and ready to paste.</value>
   </data>
   <data name="Welcome_TryHint" xml:space="preserve">
     <value>Try it now: select Try it, then drag over the sample below.</value>
